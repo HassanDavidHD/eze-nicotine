@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -13,6 +14,20 @@ gsap.registerPlugin(ScrollTrigger);
  * Disabled when the user prefers reduced motion (native scrolling instead).
  */
 export function SmoothScroll() {
+  const pathname = usePathname();
+
+  // Route changes swap the page content under existing ScrollTriggers:
+  // re-measure once the new tree has painted, and again when all images load.
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("load", onLoad);
+    };
+  }, [pathname]);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 

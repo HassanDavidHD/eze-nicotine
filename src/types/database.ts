@@ -95,9 +95,57 @@ export interface Order {
   created_at: string;
 }
 
+export type PostCategory = "How-to" | "Guides" | "Flavors" | "Delivery" | "Comparisons";
+
+export interface Post {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  /** Markdown. */
+  content: string;
+  /** Path inside the "blog" storage bucket, a site path, or a full URL. */
+  cover_image: string | null;
+  category: PostCategory | string;
+  /** Minutes. */
+  read_time: number;
+  published_at: string | null;
+  is_published: boolean;
+}
+
+export interface Testimonial {
+  id: string;
+  name: string;
+  area: string;
+  /** 1–5 in half-star steps (e.g. 4.5). */
+  rating: number;
+  quote: string;
+  order_id: string | null;
+  is_approved: boolean;
+  created_at: string;
+}
+
+export type FaqCategory = "Orders & Delivery" | "Product" | "Payment";
+
+export interface Faq {
+  id: string;
+  question: string;
+  answer: string;
+  category: FaqCategory;
+  sort_order: number;
+  is_published: boolean;
+}
+
 // ---------------------------------------------------------------------------
 // Insert shapes (columns with DB defaults are optional)
 // ---------------------------------------------------------------------------
+
+export type PostInsert = Omit<Post, "id"> & Partial<Pick<Post, "id">>;
+
+export type TestimonialInsert = Omit<Testimonial, "id" | "created_at" | "is_approved" | "order_id"> &
+  Partial<Pick<Testimonial, "id" | "created_at" | "is_approved" | "order_id">>;
+
+export type FaqInsert = Omit<Faq, "id"> & Partial<Pick<Faq, "id">>;
 
 export type FlavorInsert = Omit<Flavor, "id" | "created_at"> &
   Partial<Pick<Flavor, "id" | "created_at">>;
@@ -167,6 +215,21 @@ export type Database = {
       >;
       delivery_cities: TableDef<DeliveryCity, DeliveryCityInsert>;
       orders: TableDef<Order, OrderInsert>;
+      posts: TableDef<Post, PostInsert>;
+      testimonials: TableDef<
+        Testimonial,
+        TestimonialInsert,
+        [
+          {
+            foreignKeyName: "testimonials_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: false;
+            referencedRelation: "orders";
+            referencedColumns: ["id"];
+          },
+        ]
+      >;
+      faqs: TableDef<Faq, FaqInsert>;
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;

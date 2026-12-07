@@ -22,6 +22,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: "eze — Nicotine Pouches in Peshawar, Pakistan",
   description:
     "eze Frozen Mint nicotine pouches. Cold, clean-cut and low-key. Cash on Delivery across Peshawar, Pakistan.",

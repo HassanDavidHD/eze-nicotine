@@ -6,6 +6,10 @@ import { PouchHero } from "@/components/hero/PouchHero";
 import { BenefitsMarquee } from "@/components/home/BenefitsMarquee";
 import { FlavorShelf } from "@/components/home/FlavorShelf";
 import { getCatalogData } from "@/lib/data/catalog";
+import { Footer } from "@/components/layout/Footer";
+import { FaqSection } from "@/components/faq/FaqSection";
+import { TestimonialsSection } from "@/components/testimonials/TestimonialsSection";
+import { BlogSection } from "@/components/blog/BlogSection";
 import { toHeroProduct } from "@/lib/data/hero";
 
 export const metadata: Metadata = {
@@ -50,13 +54,11 @@ export default async function HomePage() {
         <Suspense fallback={<FlavorShelfSkeleton />}>
           <FlavorShelf />
         </Suspense>
+        <TestimonialsSection />
+        <BlogSection />
+        <FaqSection />
       </main>
-      <footer className="border-t border-eze-dark/10 bg-white py-8 text-center text-xs text-eze-dark/60">
-        <p>
-          <span className="font-heading text-base font-extrabold lowercase text-eze-teal">eze</span> · nicotine pouches ·
-          Peshawar, Pakistan · 18+ only. This product contains nicotine. Nicotine is an addictive chemical.
-        </p>
-      </footer>
+      <Footer />
       {productJsonLd && (
         <script
           type="application/ld+json"

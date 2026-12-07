@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { href: "/#shop", label: "Shop", prefetch: true },
   { href: "/compare/velo-zyn", label: "EZE vs VELO & ZYN", prefetch: false },
   { href: "/nicotine-pouches/peshawar", label: "Peshawar Delivery", prefetch: false },
+  { href: "/blog", label: "Journal", prefetch: true },
 ];
 
 export function Navbar() {
